@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -442,22 +443,26 @@ const ProductsPage = () => {
                 </div>
                 
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <Button 
-                    size="lg"
-                    className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700"
-                  >
-                    <Package className="h-5 w-5 mr-2" />
-                    Solicitar Cotización
-                    <ArrowRight className="h-5 w-5 ml-2" />
-                  </Button>
-                  <Button 
-                    variant="outline" 
-                    size="lg"
-                    className="border-green-600 text-green-400 hover:bg-green-600 hover:text-white"
-                  >
-                    <Leaf className="h-5 w-5 mr-2" />
-                    Consulta Personalizada
-                  </Button>
+                  <Link href="/certificacion">
+                    <Button 
+                      size="lg"
+                      className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700"
+                    >
+                      <Package className="h-5 w-5 mr-2" />
+                      Solicitar Cotización
+                      <ArrowRight className="h-5 w-5 ml-2" />
+                    </Button>
+                  </Link>
+                  <Link href="/contact">
+                    <Button 
+                      variant="outline" 
+                      size="lg"
+                      className="border-green-600 text-green-400 hover:bg-green-600 hover:text-white"
+                    >
+                      <Leaf className="h-5 w-5 mr-2" />
+                      Consulta Personalizada
+                    </Button>
+                  </Link>
                 </div>
               </div>
             </motion.div>

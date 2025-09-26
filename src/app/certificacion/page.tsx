@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -252,18 +253,27 @@ const CertificationPage = () => {
                 con nuestro proceso de certificación reconocido internacionalmente.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button 
-                  size="lg"
-                  className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700"
-                >
-                  <Award className="h-5 w-5 mr-2" />
-                  Iniciar Certificación
-                  <ArrowRight className="h-5 w-5 ml-2" />
-                </Button>
+                <Link href="/register">
+                  <Button 
+                    size="lg"
+                    className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700"
+                  >
+                    <Award className="h-5 w-5 mr-2" />
+                    Iniciar Certificación
+                    <ArrowRight className="h-5 w-5 ml-2" />
+                  </Button>
+                </Link>
                 <Button 
                   variant="outline" 
                   size="lg"
                   className="border-green-600 text-green-400 hover:bg-green-600 hover:text-white"
+                  onClick={() => {
+                    // Simular descarga de brochure
+                    const link = document.createElement('a');
+                    link.href = '/api/placeholder/brochure.pdf';
+                    link.download = 'Sello_Verde_Brochure.pdf';
+                    link.click();
+                  }}
                 >
                   <Download className="h-5 w-5 mr-2" />
                   Descargar Brochure
@@ -420,14 +430,16 @@ const CertificationPage = () => {
                     </div>
 
                     {/* CTA Button */}
-                    <Button 
-                      className={`w-full bg-gradient-to-r ${plan.color} hover:opacity-90 transition-opacity`}
-                      size="lg"
-                    >
-                      <Award className="h-5 w-5 mr-2" />
-                      Seleccionar Plan
-                      <ArrowRight className="h-5 w-5 ml-2" />
-                    </Button>
+                    <Link href="/register">
+                      <Button 
+                        className={`w-full bg-gradient-to-r ${plan.color} hover:opacity-90 transition-opacity`}
+                        size="lg"
+                      >
+                        <Award className="h-5 w-5 mr-2" />
+                        Seleccionar Plan
+                        <ArrowRight className="h-5 w-5 ml-2" />
+                      </Button>
+                    </Link>
                   </motion.div>
                 );
               })}
@@ -601,18 +613,24 @@ const CertificationPage = () => {
                 </div>
                 
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <Button 
-                    size="lg"
-                    className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700"
-                  >
-                    <Award className="h-5 w-5 mr-2" />
-                    Iniciar Certificación
-                    <ArrowRight className="h-5 w-5 ml-2" />
-                  </Button>
+                  <Link href="/register">
+                    <Button 
+                      size="lg"
+                      className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700"
+                    >
+                      <Award className="h-5 w-5 mr-2" />
+                      Iniciar Certificación
+                      <ArrowRight className="h-5 w-5 ml-2" />
+                    </Button>
+                  </Link>
                   <Button 
                     variant="outline" 
                     size="lg"
                     className="border-green-600 text-green-400 hover:bg-green-600 hover:text-white"
+                    onClick={() => {
+                      // Simular agendar consulta
+                      window.open('mailto:contacto@cuidomiplaneta.com?subject=Consulta%20Certificación%20Sello%20Verde&body=Hola,%20me%20interesa%20agendar%20una%20consulta%20para%20la%20certificación%20Sello%20Verde.', '_blank');
+                    }}
                   >
                     <Calendar className="h-5 w-5 mr-2" />
                     Agendar Consulta

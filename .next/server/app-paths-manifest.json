@@ -1,5 +1,5 @@
 {
-  "/productos/page": "app/productos/page.js",
+  "/dashboard/page": "app/dashboard/page.js",
   "/certificacion/page": "app/certificacion/page.js",
-  "/dashboard/page": "app/dashboard/page.js"
+  "/productos/page": "app/productos/page.js"
 }

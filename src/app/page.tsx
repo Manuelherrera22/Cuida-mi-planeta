@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -156,15 +157,19 @@ export default function HomePage() {
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
-                <Button className="eco-button">
-                  <Award className="h-5 w-5 mr-2" />
-                  Obtener Certificación
-                  <ArrowRight className="h-5 w-5 ml-2" />
-                </Button>
-                <Button variant="outline" className="eco-button-outline">
-                  <Package className="h-5 w-5 mr-2" />
-                  Ver Productos
-                </Button>
+                <Link href="/certificacion">
+                  <Button className="eco-button">
+                    <Award className="h-5 w-5 mr-2" />
+                    Obtener Certificación
+                    <ArrowRight className="h-5 w-5 ml-2" />
+                  </Button>
+                </Link>
+                <Link href="/productos">
+                  <Button variant="outline" className="eco-button-outline">
+                    <Package className="h-5 w-5 mr-2" />
+                    Ver Productos
+                  </Button>
+                </Link>
               </div>
             </motion.div>
 
@@ -395,15 +400,19 @@ export default function HomePage() {
                 </div>
                 
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <Button className="eco-button">
-                    <Award className="h-5 w-5 mr-2" />
-                    Iniciar Certificación
-                    <ArrowRight className="h-5 w-5 ml-2" />
-                  </Button>
-                  <Button variant="outline" className="eco-button-outline">
-                    <Package className="h-5 w-5 mr-2" />
-                    Ver Productos
-                  </Button>
+                  <Link href="/certificacion">
+                    <Button className="eco-button">
+                      <Award className="h-5 w-5 mr-2" />
+                      Iniciar Certificación
+                      <ArrowRight className="h-5 w-5 ml-2" />
+                    </Button>
+                  </Link>
+                  <Link href="/productos">
+                    <Button variant="outline" className="eco-button-outline">
+                      <Package className="h-5 w-5 mr-2" />
+                      Ver Productos
+                    </Button>
+                  </Link>
                 </div>
               </div>
             </motion.div>
